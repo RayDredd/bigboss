@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Big Boss — Metal Gear Solid V</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Orbitron', sans-serif;
+      background: linear-gradient(135deg, #0a0a0a, #1c1c1c, #000000);
+      color: white;
+      overflow-x: hidden;
+    }
+    h1, h2 {
+      text-shadow: 0 0 10px rgba(255,255,255,0.4);
+    }
+    .container {
+      min-height: 100vh;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: fadeIn 1.5s ease;
+    }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 30px;
+      width: 100%;
+      max-width: 1200px;
+      margin-top: 20px;
+    }
+    @media(max-width: 800px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      position: relative;
+      background: rgba(30, 30, 30, 0.8);
+      padding: 25px;
+      border-radius: 20px;
+      border: 1px solid #3a3a3a;
+      box-shadow: 0 0 15px rgba(0,0,0,0.7);
+      backdrop-filter: blur(6px);
+      transition: 0.3s;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 0 20px rgba(255,255,255,0.15);
+    }
+    .img-box {
+      width: 260px;
+      height: 260px;
+      border-radius: 20px;
+      overflow: visible;
+      margin: auto;
+      border: 2px solid #555;
+      position: relative;
+      transition: all 0.4s ease;
+    }
+    .bottom-card {
+      margin-top: 40px;
+      max-width: 800px;
+      animation: slideUp 1.5s ease;
+    }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -3px;
+      border-radius: 22px;
+      padding: 3px;
+      background: linear-gradient(45deg, #00f0ff, #0077ff, #00ffaa);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      transition: 0.3s;
+    }
+    .card:hover::before { opacity: 0.6; }
+    .bb-img {
+      opacity: 0;
+      transform: scale(1.1);
+      animation: fadeImg 1.8s ease forwards;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 20px;
+      position: relative;
+      z-index: 1;
+    }
+    @keyframes fadeImg {
+      to { opacity: 1; transform: scale(1); }
+    }
+    .smoke { 
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .smoke span {
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      background: radial-gradient(circle, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0) 70%);
+      border-radius: 50%;
+      animation: smokeMove 12s linear infinite;
+      filter: blur(20px);
+    }
+    @keyframes smokeMove {
+      0% { transform: translateY(40px) scale(1); opacity: 0; }
+      20% { opacity: 0.25; }
+      100% { transform: translateY(-220px) scale(1.8); opacity: 0; }
+    }
+    
+    .card::after {
+      content: '';
+      position: absolute;
+      bottom: -35px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80%;
+      height: 40px;
+      background: radial-gradient(ellipse at center, rgba(150,150,150,0.5) 0%, rgba(100,100,100,0.2) 50%, transparent 100%);
+      border-radius: 50%;
+      filter: blur(15px);
+      z-index: 0;
+      animation: smokeFloat 4s ease-in-out infinite;
+    }
+    
+    @keyframes smokeFloat {
+      0%, 100% { 
+        transform: translateX(-50%) translateY(0) scale(1);
+        opacity: 0.4;
+      }
+      50% { 
+        transform: translateX(-50%) translateY(-10px) scale(1.1);
+        opacity: 0.7;
+      }
+    }
+    
+    .fire-effect {
+      position: absolute;
+      top: -10px;
+      left: -10px;
+      right: -10px;
+      bottom: -10px;
+      border-radius: 30px;
+      background: linear-gradient(45deg, #ff0000, #ff5500, #ff0000, #ff5500);
+      z-index: 0;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      filter: blur(20px);
+    }
+    
+    .img-box:hover .fire-effect {
+      opacity: 0.6;
+      animation: fireGlow 1s infinite alternate;
+    }
+    
+    @keyframes fireGlow {
+      0% { opacity: 0.4; }
+      100% { opacity: 0.8; }
+    }
+    
+    .img-box:hover .bb-img {
+      filter: brightness(1.1);
+    }
+    
+    .card:nth-child(1)::after {
+      animation-delay: 0s;
+    }
+    .card:nth-child(2)::after {
+      animation-delay: 1s;
+    }
+    .card:nth-child(3)::after {
+      animation-delay: 2s;
+    }
+    .bottom-card::after {
+      bottom: -45px;
+      height: 50px;
+      width: 90%;
+      opacity: 0.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="smoke">
+      <span style="left:10%; animation-delay:0s"></span>
+      <span style="left:40%; animation-delay:3s"></span>
+      <span style="left:70%; animation-delay:6s"></span>
+  </div>
+  <div class="container">
+    <h1 class="text-4xl font-bold mb-10 text-center">Big Boss — Легенда Metal Gear</h1>
+    <div class="grid">
+      <div class="card">
+        <h2 class="text-2xl font-semibold mb-3">Происхождение</h2>
+        <p>Big Boss — легендарный оперативник времён холодной войны, ученик The Boss и один из сильнейших солдат своего времени. Его действия сформировали новый взгляд на войну и свободу.</p>
+      </div>
+      <div class="img-box">
+        <div class="fire-effect"></div>
+        <img class="bb-img" src="bigboss.jpg" alt="Big Boss">
+      </div>
+      <div class="card">
+        <h2 class="text-2xl font-semibold mb-3">Идеология</h2>
+        <p>Big Boss стремился создать мир, где солдаты принадлежат только себе. Его философия стала основой конфликтов всей серии Metal Gear и породила армию без границ.</p>
+      </div>
+    </div>
+    <div class="card bottom-card">
+      <h2 class="text-2xl font-semibold mb-3">Роль в MGSV</h2>
+      <p>В Metal Gear Solid V Big Boss становится символом восстания против мировых структур власти. Его история — это баланс между героизмом и тёмным наследием войны.</p>
+    </div>
+  </div>
+
+  <canvas id="particles"></canvas>
+
+  <script>
+    const canvas = document.getElementById('particles');
+    const ctx = canvas.getContext('2d');
+    
+    canvas.style.position = 'fixed';
+    canvas.style.top = '0';
+    canvas.style.left = '0';
+    canvas.style.width = '100%';
+    canvas.style.height = '100%';
+    canvas.style.zIndex = '-1';
+    
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    
+    window.addEventListener('resize', resize);
+    resize();
+    
+    const particles = Array.from({ length: 120 }, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      size: Math.random() * 2 + 0.5,
+      speed: Math.random() * 0.6 + 0.2
+    }));
+    
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = 'rgba(0, 255, 180, 0.6)';
+      particles.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+        p.y += p.speed;
+        if (p.y > canvas.height) p.y = 0;
+      });
+      requestAnimationFrame(animateParticles);
+    }
+    
+    animateParticles();
+    
+    const scan = document.createElement('div');
+    scan.style.position = 'fixed';
+    scan.style.top = '0';
+    scan.style.left = '0';
+    scan.style.right = '0';
+    scan.style.bottom = '0';
+    scan.style.background = 'linear-gradient(0deg, transparent, rgba(0,255,150,0.12), transparent)';
+    scan.style.pointerEvents = 'none';
+    scan.style.zIndex = '-1';
+    scan.style.animation = 'scan 5s linear infinite';
+    document.body.appendChild(scan);
+    
+    const style = document.createElement('style');
+    style.textContent = `@keyframes scan {0%{transform: translateY(-100%);}100%{transform: translateY(100%);}}`;
+    document.head.appendChild(style);
+    
+    const img = document.querySelector('.bb-img');
+    img.onerror = function() {
+      this.src = 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-1.2.1&auto=format&fit=crop&w=260&h=260&q=80';
+    };
+  </script>
+</body>
+</html>
